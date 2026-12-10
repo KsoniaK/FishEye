@@ -37,7 +37,9 @@ function createMultimedia(mediaNeed) {
 	mediaEnd = mediaNeed.image ?
 		`<img src="./assets/images/photos/${photographerFiltres[0].name}/${mediaNeed.image}" alt="${mediaNeed.title}" data-id="${mediaNeed.id}"/>`
 		:
-		`<video src="./assets/images/photos/${photographerFiltres[0].name}/${mediaNeed.video}" controls="controls" alt="${mediaNeed.title}" data-id="${mediaNeed.id}"></video>`;
+		`<video src="./assets/images/photos/${photographerFiltres[0].name}/${mediaNeed.video}" controls="controls" aria-label="${mediaNeed.title}" data-id="${mediaNeed.id}" tabindex="0">
+		  <track src="./assets/captions/${mediaNeed.video.replace('.mp4','.vtt')}" kind="captions" srclang="fr" label="Français">
+		</video>`;
 
 	document.querySelector('.divCarousel-multimedias').innerHTML= mediaEnd;
 	document.querySelector('.carouselPhotosNames').innerHTML= `${mediaNeed.title}`;
@@ -66,11 +68,10 @@ function next(){
 	// Si on arrive sur la dernière image, revenir à la première
 	if (index === last) {
 		index = 0; 
-		createMultimedia(allMedias[index]);
-		return; 
+	}else{
+		// Si non, incrémentation
+		index += 1;
 	}
-	// Si non, incrémentation
-	index += 1;
 	createMultimedia(allMedias[index]);
 }
 
@@ -108,28 +109,29 @@ document.addEventListener('keydown', function(e) {
 function trapFocus(element) {
 	const focusableSelectors = 'a[href], button, textarea, input, select, [tabindex]:not([tabindex="-1"])';
 	const focusableElements = Array.from(element.querySelectorAll(focusableSelectors));
+	// Si aucun élément n’est focusable, on quitte la fonction (return)
 	if (focusableElements.length === 0) return;
 
 	const firstFocusable = focusableElements[0];
 	const lastFocusable = focusableElements[focusableElements.length - 1];
 
 	element.addEventListener('keydown', function(e) {
-		if (e.key !== 'Tab') return;
+		if (e.key !== 'Tab') return; // On écoute les touches dans le conteneur et on ne fait rien si ce n’est pas Tab.
 
 		if (e.shiftKey) { // Shift + Tab
 			if (document.activeElement === firstFocusable) {
-				e.preventDefault();
-				lastFocusable.focus();
+				e.preventDefault(); // empêche le focus de sortir du conteneur.
+				lastFocusable.focus(); // boucle vers le dernier.
 			}
 		} else { // Tab
 			if (document.activeElement === lastFocusable) {
 				e.preventDefault();
-				firstFocusable.focus();
+				firstFocusable.focus(); // boucle vers le premier.
 			}
 		}
 	});
 
-	// Met le focus sur le premier élément au moment de l'ouverture
+	// Dès que la fonction est appelée, le focus est automatiquement mis sur le premier élément.
 	firstFocusable.focus();
 }
 

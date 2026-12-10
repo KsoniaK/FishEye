@@ -5,10 +5,23 @@
     gap: $pxStandard * 70;
     margin-top: $pxHundred / 2;
     margin-bottom: $pxHundred / 2;
+    /* Portable */
+    @media (max-width: 600px){
+        display: block;
+    }
+    /* Tablette */
+    @media (min-width: 601px) and (max-width: 1024px) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
         article{
             @include DF_JCC_AIC;
             flex-direction: $column;
             justify-self: $center;
+            /* Portable */
+            @media (max-width: 600px){
+                margin-bottom: 3rem;
+            }
                 a{
                     text-decoration: $none;
                     text-align: $center;
@@ -17,6 +30,14 @@
                             font-size: $pxStandard * 36;
                             margin: $uniteNul;
                             font-weight: normal;
+                            /* Portable */
+                            @media (max-width: 600px){
+                                font-size: 25px;
+                            }
+                            /* Tablette */
+                            @media (min-width: 601px) and (max-width: 1024px) {
+                                font-size: 32px;
+                            }
                         };
                         & img{
                             height: $pxHundred * 2;
@@ -31,6 +52,10 @@
                             color: $primary_color;
                             margin: $uniteNul;
                             padding-right: $remStandard * .5;
+                            /* Tablette */
+                            @media (min-width: 601px) and (max-width: 1024px) {
+                                font-size: 22px;
+                            }
                         };
                 };
                 p{

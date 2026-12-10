@@ -1,16 +1,49 @@
 //Header accueil
 .header-index{
+    /* Portable */
+    @media (max-width: 600px){
+        display: block; 
+        text-align: center;
+        margin-top: 2rem;
+    }
+    /* Tablette */
+    @media (min-width: 601px) and (max-width: 1024px) {
+        padding: 2rem;
+        display: block; 
+        text-align: center;
+        margin-top: 2rem;
+    }
     @include DF_JCSB_AIC;
         h1{
             font-size: $pxStandard * 30;
             font-weight: normal;
             color: $primary_color;
+            /* Portable */
+            @media (max-width: 600px){
+                font-size: 28px;
+                margin-right: 0;
+            }
+            /* Tablette */
+            @media (min-width: 601px) and (max-width: 1024px) {
+                font-size: 32px;
+                margin: 0;
+            }
         };
         .logo{
             height: $pxHundred / 2;
             margin-left: $pxHundred;
             margin-top: $pxHundred / 4;
             margin-bottom: $pxHundred / 4;
+            /* Tablette */
+            @media (min-width: 601px) and (max-width: 1024px) {
+                height: 30px;
+                margin: 0;
+            }
+            /* Portable */
+            @media (max-width: 600px){
+                height: 20px;
+                margin: 0;
+            }
         };
 };
 // Header page photographer
@@ -22,11 +55,34 @@ header{
         };
         .logo-header{
             display: $flex;
+            /* Portable */
+            @media (max-width: 600px){
+                display: block;
+                text-align: center;  
+                margin-top: 2rem; 
+            }
+            /* Tablette */
+            @media (min-width: 601px) and (max-width: 1024px) {
+                display: block;
+                text-align: center;  
+                margin-top: 2rem; 
+            }
                 .logo{
                     height: $pxHundred / 2;
                     margin-left: $pxHundred;
                     margin-top: $pxHundred / 4;
                     margin-bottom: $pxHundred / 4;
+                    /* Portable */
+                    @media (max-width: 600px){
+                        height: 20px;
+                        margin: 0;    
+                    }
+                    /* Tablette */
+                    @media (min-width: 601px) and (max-width: 1024px) {
+                        height: 25px;
+                        margin: 0; 
+                    }
+                    
                 };
         };
         #header-photographer{
@@ -34,16 +90,54 @@ header{
             background-color:#fafafa;
             height: $pxHundred * 3;
             margin: 0 100px 10px!important;
+            /* Portable */
+            @media (max-width: 600px){
+                display: block;
+                height: auto;
+                margin-top: 1rem!important;
+                margin-bottom: 1rem!important;
+                margin-left: 0!important;
+                margin-right: 0!important;
+                text-align: center;  
+                padding: 1rem;
+            }
+            /* Tablette */
+            @media (min-width: 601px) and (max-width: 1024px) {
+                display: block;
+                height: auto;
+                margin-top: 1rem!important;
+                margin-bottom: 1rem!important;
+                margin-left: 0!important;
+                margin-right: 0!important;
+                text-align: center;  
+                padding: 1rem;
+            }
                 #header-photographer_identite{
                     h1{
                         color: $secondary_color;
                         font-size: $pxStandard * 45;
                         font-weight: normal;
                         margin: $uniteNul;
+                        /* Portable */
+                        @media (max-width: 600px){
+                            font-size: 28px;    
+                        }
+                        /* Tablette */
+                        @media (min-width: 601px) and (max-width: 1024px) {
+                            font-size: 35px;
+                        }
                     };
                     h2{
                         color: $primary_color;
                         display: $flex;
+                        /* Portable */
+                        @media (max-width: 600px){
+                            display: block; 
+                        }
+                        /* Tablette */
+                        @media (min-width: 601px) and (max-width: 1024px) {
+                            display: block; 
+                        }
                     };
                 };
                 .div__header-img{
@@ -52,6 +146,14 @@ header{
                         width: $pxHundred * 2;
                         border-radius: $remStandard * 7;
                         object-fit: $cover;
+                        /* Portable */
+                        @media (max-width: 600px){
+                            margin-top: 2rem; 
+                        }
+                        /* Tablette */
+                        @media (min-width: 601px) and (max-width: 1024px) {
+                            margin-top: 2rem; 
+                        }
                     };
                 };
         };

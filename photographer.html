@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="assets/images/logo.png">
   <link rel="stylesheet" href="assets/style/sass/style.css">
   <title>Fisheye - photographe </title>
@@ -39,7 +40,7 @@
     <!-- Carousel -->
     <section class="carousel" aria-label="carrousel">
       <div id="bgc-carousel">
-        <div id="carousel-container" aria-controls="modal">
+        <div id="carousel-container" aria-controls="modal" role="dialog" aria-modal="true" aria-label="Carrousel de médias">
           <div class="modalCarousel">
             <div class="divCarousel-multimedias"></div>
             <p class="carouselPhotosNames"></p>
@@ -72,7 +73,7 @@
               <label for="message">Votre message</label>
               <textarea id="message" name="message" required></textarea>
             </div>
-            <button class="contact_button" onclick="getValue()">Envoyer</button>
+            <button type="button" class="contact_button" onclick="getValue()">Envoyer</button>
           </form>
         </div>
       </section>

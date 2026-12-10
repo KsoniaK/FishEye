@@ -34,7 +34,7 @@ function initCustomSelect() {
 	const button = document.getElementById('filter-button');
 	const list = document.getElementById('filter-list');
 
-	// ⚠️ protection si le HTML n'existe pas
+	// protection si le HTML n'existe pas
 	if (!button || !list) return;
 
 	// Valeur sélectionnée par défaut
@@ -122,7 +122,7 @@ function initCustomSelect() {
 		}
 	});
 
-	// clic extérieur → fermeture
+	// clic extérieur -> fermeture
 	document.addEventListener('click', (e) => {
 		if (!e.target.closest('.custom-select')) {
 			closeList();
@@ -131,6 +131,7 @@ function initCustomSelect() {
 
 	renderSelect();
 
+	// Création d'un focus trap
 	function trapFocus(e) {
 		const options = list.querySelectorAll('[role="option"]');
 		if (!options.length) return;

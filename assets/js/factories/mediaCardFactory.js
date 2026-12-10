@@ -4,7 +4,15 @@
 // eslint-disable-next-line no-unused-vars
 function mediaCardFactory(media) {
 	const photosMedia = `<img src="./assets/images/photos/${photographerFiltres[0].name}/${media.image}" class="images-media" alt="${media.title}"/>`;
-	const videosMedia = `<video src="./assets/images/photos/${photographerFiltres[0].name}/${media.video}" class="videos-media" controls alt="${media.title}"></video>`;
+	// const videosMedia = `<video src="./assets/images/photos/${photographerFiltres[0].name}/${media.video}" class="videos-media" controls alt="${media.title}"></video>`;
+	const videosMedia = `
+        <video src="./assets/images/photos/${photographerFiltres[0].name}/${media.video}" class="videos-media" controls aria-label="${media.title}">
+            ${media.video ?
+		`<track src="./assets/captions/${media.video.replace('.mp4', '.vtt')}" kind="captions" srclang="fr" label="Français">`
+		: ''}
+                Votre navigateur ne supporte pas la lecture vidéo.
+        </video>`;
+
 
 	return `
         <article class="media">
@@ -16,7 +24,7 @@ function mediaCardFactory(media) {
                 <div class="div-jaime">
                     <p class="jaime-photo" data-id="${media.id}">${media.likes}</p>
                     <button class="likes-button" onclick="likes(this)" data-id="${media.id}" aria-label="Ajouter un like">
-                        <img src="./assets/images/like.png" class="likes-img" alt="">
+                        <img src="./assets/images/like.png" class="likes-img" alt="j'aime">
                     </button>
                 </div>
             </div>

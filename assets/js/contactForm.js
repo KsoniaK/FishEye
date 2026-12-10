@@ -4,9 +4,6 @@ const header = document.getElementById('header-photographe');
 const main = document.getElementById('main');
 const prenom = document.getElementById('prenom');
 
-// // Pour les élements focalisables au clavier
-// const keyCodes = {tab: 9, enter: 13, escape: 27};
-
 // Ouverture formulaire contact
 // eslint-disable-next-line no-unused-vars
 function displayModal() {
@@ -26,6 +23,7 @@ function displayModal() {
 
 	firstFocusable.focus();
 
+	// On écoute tous les événements clavier dans la modale.
 	modal.addEventListener('keydown', function(e) {
 		if (e.key === 'Tab') {
 			if (e.shiftKey && document.activeElement === firstFocusable) {
@@ -42,10 +40,11 @@ function displayModal() {
 		}
 	});
 }
+
 // Fermeture formulaire contact
 function closeModal() {
 	const contactButton = document.getElementById('contact_button');
-	contactButton.focus(); // 👈 remettre le focus
+	contactButton.focus(); // remettre le focus
 	modal.style.display = 'none';
 	modal.setAttribute('aria-hidden','true');
 	header.setAttribute('aria-hidden','false');
@@ -54,7 +53,9 @@ function closeModal() {
 
 // On affiche dans la console les données renseignées par l'utilisateur à la soumission du formulaire
 // eslint-disable-next-line no-unused-vars
-function getValue() {
+function getValue(event = null) {
+	if (event) event.preventDefault(); // empêche l'erreur si event est passé
+		
 	// Sélectionner l'élément input et récupérer sa valeur
 	const prenom = document.getElementById('prenom').value;
 	const nom = document.getElementById('nom').value;

@@ -6,14 +6,40 @@
     margin-left: $auto;
     flex-wrap: wrap;
     margin-bottom: $remStandard * 5;
+    /* Portable */
+    @media (max-width: 600px){
+        display: block; 
+    }
+    /* Tablette */
+    @media (min-width: 601px) and (max-width: 1024px) {
+    }
         .media{
             width: $pourcentHundred / 4;
             height: $vhStandard * 40;
             margin: $remStandard * 2;
+            /* Portable */
+            @media (max-width: 600px){
+                width: 100%;
+                height: auto;
+                margin-top: 2rem;
+                margin-left: 0;
+                margin-right: 0;
+                margin-bottom: 0;
+                padding-left: .2rem;
+                padding-right: .2rem;    
+            }
+            /* Tablette */
+            @media (min-width: 601px) and (max-width: 1024px) {
+                width: 38%;
+            }
                 .media-button{
                     width: $pourcentHundred;
                     background-color: $light_color;
                     border: $none;
+                    /* Portable */
+                    @media (max-width: 600px){
+                        padding: 0;      
+                    }
                 }
                 .description-photos{
                     @include DF_JCSB_AIC;

@@ -1,6 +1,5 @@
 /* global multimedias, photographerFactory */
 
-
 // Gestion du contenu de la page index
 // eslint-disable-next-line no-unused-vars
 function init() {
