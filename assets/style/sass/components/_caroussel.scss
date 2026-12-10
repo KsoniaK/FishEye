@@ -3,9 +3,10 @@
     width: $pourcentHundred;
     height: $vhStandard * 261;
     background-color: rgba(0, 0, 0, 0.3);
-    position: $positionA;
     top: $pourcentNul;
-    z-index: $uniteStandard * 2;
+    z-index: 999;
+    position: fixed;
+    inset: 0; /* Raccourci pour top: 0; right: 0; bottom: 0; left: 0; */
         #carousel-container{
             // width: $pourcentStandard * 67;
             // height: $vhStandard * 80;
