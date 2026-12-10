@@ -79,10 +79,10 @@
                 background-color: white;
                 border: none;
                 width: 4%;
-                // /* Portable */
-                // @media (max-width: 600px){
-                //     width: 10%;
-                // }
+                /* Portable */
+                @media (max-width: 600px){
+                    width: 7%;
+                }
                 #d{
                     position: relative;
                     width: $pourcentStandard * 100;

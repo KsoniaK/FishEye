@@ -470,7 +470,11 @@ header {
       top: 50%;
       background-color: white;
       border: none;
-      width: 4%; }
+      width: 4%;
+      /* Portable */ }
+      @media (max-width: 600px) {
+        #bgc-carousel #carousel-container .carousel-next {
+          width: 7%; } }
       #bgc-carousel #carousel-container .carousel-next #d {
         position: relative;
         width: 100%;
