@@ -61,10 +61,10 @@
                 background-color: white;
                 border: none;
                 width: 4%;
-                // /* Portable */
-                // @media (max-width: 600px){
-                //     width: 10%;
-                // }
+                /* Portable */
+                @media (max-width: 600px){
+                    width: 7%;
+                }
                 #g{
                     position: relative;
                     transform: rotate(180deg);
@@ -103,10 +103,10 @@
                         cursor: $pointer;
                         width: $pourcentStandard * 50;
                         filter: $bgc_button_carousel;
-                        // /* Portable */
-                        // @media (max-width: 600px){
-                        //     width: 100%;
-                        // }
+                        /* Portable */
+                        @media (max-width: 600px){
+                            width: 100%;
+                        }
                     };
             }
     };

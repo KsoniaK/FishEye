@@ -458,7 +458,11 @@ header {
       top: 50%;
       background-color: white;
       border: none;
-      width: 4%; }
+      width: 4%;
+      /* Portable */ }
+      @media (max-width: 600px) {
+        #bgc-carousel #carousel-container .carousel-prev {
+          width: 7%; } }
       #bgc-carousel #carousel-container .carousel-prev #g {
         position: relative;
         transform: rotate(180deg);
@@ -489,7 +493,11 @@ header {
       #bgc-carousel #carousel-container .carousel-close #carousel-close {
         cursor: pointer;
         width: 50%;
-        filter: invert(16%) sepia(50%) saturate(4246%) hue-rotate(350deg) brightness(50%) contrast(89%); }
+        filter: invert(16%) sepia(50%) saturate(4246%) hue-rotate(350deg) brightness(50%) contrast(89%);
+        /* Portable */ }
+        @media (max-width: 600px) {
+          #bgc-carousel #carousel-container .carousel-close #carousel-close {
+            width: 100%; } }
 
 /* ===========================
    FAUX SELECT — FILTRE
